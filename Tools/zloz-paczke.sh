@@ -3,13 +3,15 @@
 #
 #   ./Tools/zloz-paczke.sh
 #
-# Wynik: ~/Downloads/nami-wdrozenie.zip oraz rozpakowany podgląd obok,
-# żeby dało się zajrzeć, co dokładnie poleci na serwer.
+# Wynik: ~/Downloads/nami_prductions-website.zip oraz rozpakowany podgląd
+# obok, żeby dało się zajrzeć, co dokładnie poleci na serwer.
+# Nazwę zmienia się w zmiennej NAZWA poniżej.
 
 set -e
 PROJEKT="$(cd "$(dirname "$0")/.." && pwd)"
-CEL="$HOME/Downloads/nami-wdrozenie"
-ZIP="$HOME/Downloads/nami-wdrozenie.zip"
+NAZWA="nami_prductions-website"
+CEL="$HOME/Downloads/$NAZWA"
+ZIP="$HOME/Downloads/$NAZWA.zip"
 
 rm -rf "$CEL" "$ZIP"
 mkdir -p "$CEL/Images/Slider/web" "$CEL/Typefaces"
