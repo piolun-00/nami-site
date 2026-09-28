@@ -33,8 +33,11 @@ cp Typefaces/UniversNextPro-Medium-latin.woff2 \
 # --- śmieci systemowe ---
 find "$CEL" -name '.DS_Store' -delete
 
-cd "$HOME/Downloads"
-zip -rq nami-wdrozenie.zip nami-wdrozenie -x '*.DS_Store'
+# Pakujemy ZAWARTOŚĆ katalogu, nie sam katalog — dzięki temu po
+# rozpakowaniu na serwerze pliki lądują od razu w katalogu strony,
+# a nie w podfolderze.
+cd "$CEL"
+zip -rq "$ZIP" . -x '*.DS_Store'
 
 echo "Paczka: $ZIP"
 echo "Podgląd zawartości: $CEL"
