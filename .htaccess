@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------
+# Nami™ Art Productions — konfiguracja serwera (Apache / LiteSpeed)
+#
+# UWAGA: przekierowanie na HTTPS jest na końcu pliku i jest WYŁĄCZONE.
+# Włącz je dopiero, gdy certyfikat SSL działa — inaczej strona wpadnie
+# w pętlę przekierowań.
+# ---------------------------------------------------------------
+
+# Nie pokazuj zawartości katalogów bez index.html
+Options -Indexes
+
+# Strona startowa
+DirectoryIndex index.html
+
+
+# --- Kompresja ---------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+
+# --- Cache -------------------------------------------------------
+# Zdjęcia, fonty, style i skrypt mogą leżeć w cache rok, bo przy
+# podmianie i tak zmienia się adres: zdjęcia mają nowe nazwy, a style
+# i skrypt numer w ?v=. HTML musi być świeży, żeby nowy numer dotarł.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|svg|png|jpg|jpeg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "\.(html|txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+
+# --- Typy plików -------------------------------------------------
+# Na wypadek starszej konfiguracji serwera, która ich nie zna.
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+</IfModule>
+
+
+# --- HTTPS -------------------------------------------------------
+# ODKOMENTUJ dopiero po uruchomieniu certyfikatu SSL w panelu home.pl.
+# Usuń znaki # z czterech linii poniżej.
+#
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} off
+#   RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+# </IfModule>
