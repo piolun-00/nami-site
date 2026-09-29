@@ -1,9 +1,9 @@
 # ---------------------------------------------------------------
 # Nami™ Art Productions — konfiguracja serwera (Apache / LiteSpeed)
 #
-# UWAGA: przekierowanie na HTTPS jest na końcu pliku i jest WYŁĄCZONE.
-# Włącz je dopiero, gdy certyfikat SSL działa — inaczej strona wpadnie
-# w pętlę przekierowań.
+# Przekierowanie na HTTPS jest na końcu pliku i jest WŁĄCZONE.
+# Gdyby certyfikat kiedykolwiek wygasł lub przestał działać, zakomentuj
+# tamten blok — inaczej strona wpadnie w pętlę przekierowań.
 # ---------------------------------------------------------------
 
 # Nie pokazuj zawartości katalogów bez index.html
@@ -58,11 +58,12 @@ DirectoryIndex index.html
 
 
 # --- HTTPS -------------------------------------------------------
-# ODKOMENTUJ dopiero po uruchomieniu certyfikatu SSL w panelu home.pl.
-# Usuń znaki # z czterech linii poniżej.
-#
-# <IfModule mod_rewrite.c>
-#   RewriteEngine On
-#   RewriteCond %{HTTPS} off
-#   RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
-# </IfModule>
+# WŁĄCZONE 2026-09-29, po zainstalowaniu certyfikatu Certum
+# dla namiartproductions.com i www.namiartproductions.com.
+# Reguła używa %{HTTP_HOST}, więc działa dla każdej domeny
+# wskazującej na ten katalog — nie trzeba jej edytować.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
