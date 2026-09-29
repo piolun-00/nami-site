@@ -23,7 +23,7 @@ Typefaces/          Univers Next Pro Medium + Heavy Condensed
 
 Podgląd linku ustawiają metatagi w `<head>`, obrazek to `Images/nami--open-graph.png`
 (1200 x 630 px). **`og:url` i `og:image` muszą być pełnymi adresami z domeną** —
-przed publikacją podmień `https://nami-art-productions.pl` na docelowy adres.
+domena docelowa to `https://namiartproductions.com` (wpisana w `index.html`).
 Po zmianie warto przepuścić stronę przez debugger Facebooka i LinkedIna, bo oba
 mocno cache'ują pierwszy odczyt.
 
