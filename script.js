@@ -83,7 +83,7 @@ const SLIDES = [
 ];
 
 /* Autoplay: co ile ms zmienia się zdjęcie (0 = tylko ręcznie) */
-const AUTOPLAY_MS = 4000;
+const AUTOPLAY_MS = 3000;
 
 /* Ile ostatnio pokazanych zdjęć jest zablokowanych przy losowaniu.
    5 = to samo zdjęcie nie może wrócić w promieniu 1–5 pozycji. */
@@ -98,8 +98,16 @@ const NO_REPEAT = 5;
    blur    -> maksymalne rozmycie w px
    fade    -> o ile spada krycie (0.35 = do 65%)
    ========================================================= */
+/* GŁÓWNY PRZEŁĄCZNIK EFEKTÓW.
+   false — zaślepka: tekst stoi w miejscu, nic nie gra, przycisk
+   „Turn on effects and sound" jest ukryty i nieaktywny.
+   true — wraca rozpraszanie tekstu, dźwięk i przycisk.
+   Cały kod efektów zostaje na miejscu, więc powrót to zmiana
+   tej jednej wartości. */
+const EFFECTS_ENABLED = false;
+
 const TEXT_SCATTER = {
-  enabled: true,
+  enabled: EFFECTS_ENABLED,
   radius: 110,
   shift: 20,
   rotate: 14,
@@ -116,7 +124,7 @@ const TEXT_IDLE_MS = 1400;
 /* To samo dla dotyku — mocniej, bo palec zasłania sam znak,
    więc reakcja musi być widoczna dookoła niego. */
 const TEXT_SCATTER_TOUCH = {
-  enabled: true,
+  enabled: EFFECTS_ENABLED,
   radius: 130,
   shift: 34,
   rotate: 18,
@@ -143,7 +151,7 @@ const PREFETCH_AHEAD = 3;
    na stronie. Klawisz M wycisza / włącza.
    ========================================================= */
 const TEXT_SOUND = {
-  enabled: true,
+  enabled: EFFECTS_ENABLED,
   volume: 0.13,
   wave: 'triangle',
   scale: [0, 2, 4, 7, 9],   // pentatonika durowa — nic nie zabrzmi fałszywie
@@ -256,6 +264,11 @@ const NamiAudio = (() => {
      w stan 'suspended' i po prostu nic nie grało. Teraz zamiast
      rezygnować, czekamy na wybudzenie i gramy chwilę później. */
   function play(emit) {
+    // odcięte u źródła: przy wyłączonych efektach nie powstaje
+    // nawet kontekst audio, więc przeglądarka nie zgłasza
+    // odtwarzania i nie przełącza słuchawek
+    if (!EFFECTS_ENABLED) return;
+
     // wyciszenie sprawdzamy PRZED init() — inaczej sam stuk przy zmianie
     // zdjęcia budził kontekst audio mimo wyłączonych efektów
     if (NamiFx.muted) return;
@@ -376,7 +389,13 @@ const NamiAudio = (() => {
      jednocześnie tym gestem. */
   NamiFx.set(true);
 
+  /* Przy wyłączonych efektach przycisk nie ma czym sterować.
+     W HTML ma atrybut hidden, więc nie pokaże się nawet bez JS —
+     tu go tylko odsłaniamy, gdy efekty wracają. */
+  if (!EFFECTS_ENABLED) return;
+
   document.querySelectorAll('[data-mute]').forEach((btn) => {
+    btn.removeAttribute('hidden');
     btn.addEventListener('click', (e) => {
       e.stopPropagation();          // klik w przycisk nie przewija zdjęć
       NamiFx.toggle();              // dźwięk budzi się przez NamiFx.onChange

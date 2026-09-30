@@ -274,6 +274,11 @@ a {
 /* widoczny jest tylko napis pasujący do stanu; visibility (a nie display)
    zostawia drugi w układzie, dzięki czemu nadal wyznacza szerokość */
 .nami--mute[aria-pressed="false"] .nami--mute__off,
+/* Atrybut hidden musi wygrać z display:grid powyżej — reguła
+   przeglądarki przegrywa z selektorem klasy. Bez tego przycisk
+   pozostaje widoczny przy wyłączonych efektach. */
+.nami--mute[hidden] { display: none; }
+
 .nami--mute[aria-pressed="true"] .nami--mute__on {
   visibility: hidden;
 }

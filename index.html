@@ -66,7 +66,7 @@
   <!-- ?v= przy stylach i skrypcie: bez tego przeglądarka potrafi
        trzymać starą wersję pliku mimo odświeżenia strony.
        Podbij numer po każdej zmianie w style.css lub script.js. -->
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 
   <!-- fonty startują od razu, nie dopiero po rozpoznaniu układu tekstu -->
   <link rel="preload" as="font" type="font/woff2" crossorigin
@@ -78,7 +78,7 @@
 
   <!-- defer w <head>: pobieranie rusza równolegle z parsowaniem HTML,
        więc nasłuch odblokowujący dźwięk jest gotowy wcześniej -->
-  <script src="script.js?v=18" defer></script>
+  <script src="script.js?v=19" defer></script>
 </head>
 <body>
 
@@ -107,7 +107,7 @@
                zrówna je do wspólnej linii bazowej -->
           <div class="slider__meta">
             <p class="nami--caption-small" data-caption>©Rafał Masłow</p>
-            <button class="nami--mute" type="button" data-mute aria-pressed="false" aria-label="Turn on effects and sound">
+            <button class="nami--mute" type="button" data-mute hidden aria-pressed="false" aria-label="Turn on effects and sound">
               <!-- oba napisy leżą w tej samej komórce siatki, więc szerokość
                    przycisku bierze się z dłuższego i nie skacze przy przełączaniu -->
               <span class="nami--mute__on" aria-hidden="true">Turn on effects and sound</span>
