@@ -104,7 +104,7 @@ const NO_REPEAT = 5;
    true — wraca rozpraszanie tekstu, dźwięk i przycisk.
    Cały kod efektów zostaje na miejscu, więc powrót to zmiana
    tej jednej wartości. */
-const EFFECTS_ENABLED = false;
+const EFFECTS_ENABLED = true;
 
 const TEXT_SCATTER = {
   enabled: EFFECTS_ENABLED,
